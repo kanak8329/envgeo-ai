@@ -12,3 +12,5 @@ data/
 data/
 
 logs/
+
+*.egg-info/
