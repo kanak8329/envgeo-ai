@@ -1,0 +1,23 @@
+datasets:
+  - id: validated_grid_2001_2021
+    name: Fused monthly grid (groundwater, rainfall, pumping, subsidence)
+    path: data/validated
+    format: parquet (hive-partitioned by year)
+    trust_level: unverified
+    source: unknown (built by an earlier pipeline; origin of groundwater_level unknown)
+    license: unknown (mixes WRA, WaterGAP, NGL and other sources; each must be checked)
+    crs: assumed EPSG:4326 (lon/lat columns; not verified)
+    datum: unknown (groundwater_level sign convention and reference not documented)
+    time_range: 2001-01 to 2021-12, monthly
+    resolution: about 500 m grid, 8872 cells (Zhuoshui alluvial fan area)
+    units:
+      groundwater_level: unknown
+      rainfall: unknown
+      pumping: unknown
+      subsidence: unknown
+    known_issues:
+      - groundwater_level is 100 percent complete for every cell and month; likely interpolated or modeled, not observed
+      - groundwater_level range -42.9 to 70.3; month-to-month jumps up to 14.7 m
+      - subsidence repeats identical values across months; likely annual values spread over months
+      - pumping units unclear; WaterGAP inputs are about 0.5 degree resolution
+    notes: Development dataset only. Do not describe groundwater_level as observations.
